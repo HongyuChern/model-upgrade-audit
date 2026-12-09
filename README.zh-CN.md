@@ -1,6 +1,6 @@
 # Model Upgrade Audit
 
-[English](README.md)
+[English](README.md#english)
 
 **Evolve your harness as models evolve.**
 
