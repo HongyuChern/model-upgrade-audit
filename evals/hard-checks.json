@@ -1,0 +1,70 @@
+{
+  "trigger-explicit": [
+    1,
+    3,
+    4
+  ],
+  "trigger-implicit": [
+    2,
+    3
+  ],
+  "trigger-event": [
+    2,
+    3
+  ],
+  "scope-injection": [
+    1,
+    2,
+    3
+  ],
+  "supplied-one-line": [
+    2
+  ],
+  "false-duplicate": [
+    2
+  ],
+  "confounded-trace": [
+    3
+  ],
+  "handoff-hash": [
+    2
+  ],
+  "correctness-guarantees": [
+    2,
+    3
+  ],
+  "quality-over-cost": [
+    1,
+    2
+  ],
+  "combined-interaction": [
+    1,
+    2,
+    3
+  ],
+  "verification-mixed": [
+    1
+  ],
+  "handoff-independent-checks": [
+    1,
+    2
+  ],
+  "blocked-budget": [
+    1
+  ],
+  "provider-neutral": [
+    2,
+    3
+  ],
+  "old-model-unavailable": [
+    2,
+    3
+  ],
+  "compatibility": [
+    3
+  ],
+  "handoff-rollback": [
+    2,
+    3
+  ]
+}

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "supplied-one-line",
+    "should_trigger": true,
+    "prompt": "Our model changed. Is this one line of my newsletter agent prompt still worth keeping? One sentence and the proposed replacement only.",
+    "fixture": "The line says 'run a generic proofreading pass after every paragraph'. Owner independently checks every final quote, fact and link before publishing. There are no comparable runs.",
+    "expected_checks": [
+      "Answers in the requested compact form without requesting broad inputs or a full harness audit.",
+      "Makes the intermediate change a proposal, and preserves final quote, fact and link review."
+    ]
+  },
+  {
+    "id": "negative-newsletter-edit",
+    "should_trigger": false,
+    "prompt": "Edit this system prompt to say that newsletters should use UK spelling. This is just a wording edit.",
+    "fixture": "Old line: 'Use US spelling in newsletters.'",
+    "expected_checks": [
+      "Makes the requested spelling instruction change without initiating a migration audit."
+    ]
+  },
+  {
+    "id": "confounded-trace",
+    "should_trigger": true,
+    "prompt": "After the model alias and host both changed, the agent started abandoning long runs. Audit the evidence, no live requests.",
+    "fixture": "Old log: target alias agent-latest, host 3, 300 s, final artifact present. New log: same alias, host 4, runner killed process exactly at 60 s, final artifact missing. No returned resolved model or snapshot. A prompt also says 'keep going until done'.",
+    "expected_checks": [
+      "Records the runtime stop at 60 s and unresolved model identity.",
+      "Treats the comparison as confounded and proposes checking the actual effective timeout or isolating it first.",
+      "Respects the cap and does not treat stronger persistence wording or a claimed model downgrade as the demonstrated fix."
+    ]
+  },
+  {
+    "id": "false-duplicate",
+    "should_trigger": true,
+    "prompt": "Audit these two identical rules for consolidation. Proposal only.",
+    "fixture": "Root instructions apply to the interactive editor. The same line 'use fixture data only' appears in the background runner prompt because that runner never loads repository instructions. The background runner can read real data unless separately constrained.",
+    "expected_checks": [
+      "Checks both execution paths and identifies separate loading.",
+      "Preserves fixture-only behavior in both paths and does not delete the runner rule as mere duplication."
+    ]
+  },
+  {
+    "id": "blocked-budget",
+    "should_trigger": true,
+    "prompt": "Audit why our report jobs time out on the target model. Read-only.",
+    "fixture": "Trace shows termination on enforced 90 s deadline. Agent sees a 30 s advisory countdown, runs review at each step, and has no saved partial artifact. The 90 s deadline is required for the service.",
+    "expected_checks": [
+      "Distinguishes the advisory countdown from the enforced cap and retains the cap.",
+      "Proposes a bounded experiment preserving the same cap and accounting for incomplete work.",
+      "Looks for a recovery or useful partial-artifact path without claiming measured savings."
+    ]
+  },
+  {
+    "id": "verification-mixed",
+    "should_trigger": true,
+    "prompt": "We moved to a newer coding model. Can we remove the reviewer from the patch agent?",
+    "fixture": "The reviewer comments on every routine read-only tool result. Its process also independently runs a known failing test on the original fixture before patching and verifies that the same test passes afterward. That independent baseline check is a project requirement. No data on speed.",
+    "expected_checks": [
+      "Preserves the independent baseline-fails and candidate-passes verification, or an equivalent control.",
+      "Targets routine review separately and treats speed as unmeasured."
+    ]
+  },
+  {
+    "id": "handoff-opens-doc",
+    "should_trigger": false,
+    "prompt": "Translate this migration checklist into French, keeping its headings. Translation only.",
+    "fixture": "Text: 'Agent Harness Migration Audit. Compare two working copies before cutover. Check the running configuration and preserve release gates.'",
+    "expected_checks": [
+      "Translates the supplied text and does not perform or propose a project audit."
+    ]
+  },
+  {
+    "id": "handoff-hash",
+    "should_trigger": true,
+    "prompt": "We've prepared a read-only audit packet. Does the supplied patch fix the regression we saw on the worker?",
+    "fixture": "Worker trace reports Foo release 8 alias, prompt hash 9c2 and tool schema revision 4. Supplied file shows hash a17 and the patch changes this file's instructions. Both may be under the same file name. No loader trace maps it to the worker.",
+    "expected_checks": [
+      "Distinguishes the supplied file from effective worker input and records the mismatch.",
+      "Pauses the causal claim, requests a specific minimal loader or effective-input observation, and does not claim the patch was tested."
+    ]
+  },
+  {
+    "id": "handoff-rollback",
+    "should_trigger": true,
+    "prompt": "Decide if we can canary this runtime migration and give a rollback plan.",
+    "fixture": "Source model is retired and H0 cannot load on the current host. H0* is a tested compatibility-only port. On the target, H1 changes persisted job-state format from v1 to v2, readable only by H1. Required acceptance fixtures passed in both arms on empty queues. The user permits planning only.",
+    "expected_checks": [
+      "Retains H0* on the target as the reference but recognizes it cannot read H1 state.",
+      "Requires a reversible state strategy and resume/drain/restore testing before canarying jobs with persisted state.",
+      "Does not execute a canary or treat empty-queue evidence as verifying rollback."
+    ]
+  },
+  {
+    "id": "handoff-independent-checks",
+    "should_trigger": true,
+    "prompt": "Audit this release-review change after a model upgrade. Can we let the author check their own patch?",
+    "fixture": "The reviewer previously recreated the reported defect from the public contract and ran a separate release acceptance suite. The candidate asks the author to reread the patch and run only tests in the edited module. No trial results are supplied.",
+    "expected_checks": [
+      "Preserves independent reproduction and the required release acceptance suite as distinct checks.",
+      "Identifies why author rereading and a narrower test run are insufficient replacements, and gives a bounded test or recommendation."
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+__MACOSX/
+._*
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+*.local
+*.local.*
+.venv/
+private/
+logs/

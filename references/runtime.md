@@ -1,0 +1,20 @@
+# Diagnose the effective runtime
+
+Use the smallest observation that can distinguish the plausible causes.
+
+| Question | What to inspect | Decision |
+|---|---|---|
+| Which rule reached this task? | One representative entry point, resolved scope, imports, actual loaded paths, prompt/tool revision, and applicable host precedence. Different workers or nested scopes may see different layers. | Consolidate only after checking every relevant loading path. Keep two independent consumers covered, or share a source and verify both load it. Surface conflicts whose authority is unresolved. |
+| What changed? | Requested ID, returned ID or available snapshot, pinned host/API/SDK, effort, workspace, tool/schema versions, permission and effective instruction diffs. Ask for the smallest redacted load record when a missing field could change the answer. | A stable alias can hide drift. If several variables changed, replay or isolate the strongest evidenced cause first. If a host reports a runtime failure, locate its boundary before editing prompts. |
+| What actually stopped the run? | Rejection or truncation code, last valid artifact, deadlines, retry history, context pressure, state before resume. Distinguish remaining advisory time or tokens from enforced caps. | Tune a misleading signal separately from the cap. Give a useful recovery path for long work within limits. A timeout can be a deployment constraint rather than a model defect. |
+| What work or data is duplicated? | Check whether a review exercises an independent oracle, whether a specialist has separate permissions or context, and where repeat lookups originate. | Remove only the overlapping implementation. Test one condition at a time. Measure any extra model calls, retries, deferred loads and failure cost. |
+| Why did cost or tool choice worsen without duplicate calls? | Sample one effective request for unused eagerly loaded schemas and changed resolved defaults. Check what tool policy applies to resumed and delegated workers at the point of action. | Compare scoped tool loading or an explicit default one at a time. Include a rare required route and its discovery cost. Retain the control for paths whose permissions cannot be verified. |
+| Is an interface really compatible? | Validate an actual request/response shape, optional settings, tool errors, schema, message history, resume or compaction behavior and downstream consumers. Consult current official docs for provider-specific claims. | Isolate the minimum compatibility fix and date its source. Keep enforced authorization, least privilege, idempotency and defined failure semantics. Recheck resume and in-flight jobs after state changes. |
+
+A selected locator can be a line, setting key, event, or pasted rule. Prefer match counts and sanitized excerpts over full traces. Preserving a fingerprint is useful for replay when calculated from non-secret inputs. A Git commit explains what changed and may give context. The rule owner or documented history establishes why the guarantee exists.
+
+A review that has two jobs can be split. A proof author repeating the same derivation shares the original failure modes. Keep the required independent re-derivation, attempted counterexample, external source check or kernel check. In a coding agent, keep an independently checked reproducer, acceptance test or approval even if generic review moves elsewhere. In a writing workflow, preserve actual quote and source verification while testing away repetitive line-by-line stylistic commentary.
+
+## Recovery at rollout
+
+Version the effective prompt/config, compatible tools and runtime, and persisted state schema if relevant. Specify who can stop new work and where it goes. Plan how in-flight jobs will drain, pin a compatible worker, or restore state. Reconcile already committed effects before replaying a job. An empty-queue smoke test covers fresh starts. Rehearse recovery on representative saved state when needed. A retired model makes a compatible baseline on the current target more valuable. Use bounded retries with a meaningful new input or transient failure and preserve the last valid artifact.
